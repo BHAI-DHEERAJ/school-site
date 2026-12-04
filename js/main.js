@@ -17,6 +17,69 @@
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+
+  /* ---------- 0. butterflies on scroll ---------- */
+
+  var bflyLayer = null;
+  var bflies = [];
+
+  function bflySvg(color) {
+    return '<svg viewBox="0 0 40 40" aria-hidden="true">' +
+      '<g class="wl"><path d="M20 18C10 6 2 10 6 20c-4 10 4 14 14 2z" fill="' + color + '" stroke="#0c2836" stroke-width="1.6" stroke-linejoin="round"/></g>' +
+      '<g class="wr"><path d="M20 18C30 6 38 10 34 20c4 10-4 14-14 2z" fill="' + color + '" stroke="#0c2836" stroke-width="1.6" stroke-linejoin="round"/></g>' +
+      '<ellipse cx="20" cy="21" rx="1.7" ry="6.5" fill="#0c2836"/>' +
+      '<path d="M19 15c-2-3-4-4-6-4M21 15c2-3 4-4 6-4" fill="none" stroke="#0c2836" stroke-width="1.4" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+
+  function bflyInit() {
+    if (reduced) return;
+    var conf = [
+      { loops: 2.2, phase: .12, y: .22, amp: 6, freq: 2.5, size: 34, color: '#189fd8', dir: 1 },
+      { loops: 3.1, phase: .45, y: .48, amp: 9, freq: 3.2, size: 26, color: '#f2b32c', dir: -1 },
+      { loops: 1.6, phase: .70, y: .70, amp: 7, freq: 2.1, size: 40, color: '#d8352b', dir: 1 },
+      { loops: 2.7, phase: .30, y: .35, amp: 5, freq: 2.8, size: 22, color: '#fbf7ec', dir: -1 },
+      { loops: 1.9, phase: .90, y: .58, amp: 8, freq: 2.4, size: 30, color: '#189fd8', dir: 1 },
+      { loops: 3.6, phase: .55, y: .15, amp: 6, freq: 3.5, size: 24, color: '#f2b32c', dir: 1 },
+      { loops: 2.4, phase: .05, y: .82, amp: 7, freq: 2.6, size: 28, color: '#d8352b', dir: -1 }
+    ];
+    if (window.innerWidth < 700) conf = conf.slice(0, 4);
+
+    bflyLayer = document.createElement('div');
+    bflyLayer.className = 'bflies';
+    bflyLayer.setAttribute('aria-hidden', 'true');
+    conf.forEach(function (b) {
+      var el = document.createElement('div');
+      el.className = 'bfly';
+      el.style.width = b.size + 'px';
+      el.style.height = b.size + 'px';
+      el.innerHTML = bflySvg(b.color);
+      bflyLayer.appendChild(el);
+      bflies.push({ el: el, b: b });
+    });
+    document.body.appendChild(bflyLayer);
+    bflyTick();
+  }
+
+  function bflyTick() {
+    if (!bflies.length) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var prog = max > 0 ? (window.scrollY || doc.scrollTop) / max : 0;
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    bflies.forEach(function (f) {
+      var b = f.b;
+      var local = (prog * b.loops + b.phase) % 1;
+      if (b.dir < 0) local = 1 - local;
+      var wave = Math.sin(local * Math.PI * 2 * b.freq + b.phase * 6);
+      var x = (local * 140 - 20) / 100 * w;
+      var y = (b.y * 100 + wave * b.amp) / 100 * h;
+      var rot = Math.cos(local * Math.PI * 2 * b.freq + b.phase * 6) * 16 + b.dir * 8;
+      f.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(1) + 'deg)';
+    });
+  }
+
   /* ---------- 1. progress bar + nav ---------- */
 
   var progress = $('#progress');
@@ -28,6 +91,7 @@
     var y = window.scrollY || doc.scrollTop;
     if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
     if (nav) nav.classList.toggle('scrolled', y > 12);
+    bflyTick();
   }
 
   var ticking = false;
@@ -180,6 +244,7 @@
   function dismissIntro() {
     if (introDone) return;
     introDone = true;
+    document.documentElement.classList.add('ready');
     if (intro) {
       intro.classList.add('out');
       intro.setAttribute('aria-hidden', 'true');
@@ -249,5 +314,7 @@
 
   /* ---------- boot ---------- */
 
+  bflyInit();
+  if (!intro) document.documentElement.classList.add('ready');
   onScroll();
 })();
