@@ -12,8 +12,8 @@ index.html        the whole page
 css/fonts.css     @font-face for the self-hosted type
 css/style.css     all styling (paper/ink/azure design system)
 js/main.js        tilt, reveals, gallery, i18n — vanilla only
-fonts/            Anton, Instrument Serif, Archivo +
-                  Baloo 2, Tiro Devanagari Hindi, Mukta (हिन्दी)
+fonts/            Anton, Instrument Serif, Archivo,
+                  Tiro Devanagari Hindi (the motto line)
 logo.png          the school's real badge (intro, nav, seal)
 favicon.svg       badge redrawn in flat colours
 images/           every photo — hero background + the gallery
@@ -30,11 +30,9 @@ listings). No captions: the school will write them later.
 - **Intro splash on every visit** — logo drop, motto, then a credential
   roll-call stamps in (Haryana Govt. recognition, 30+ years, board merit,
   CCTV). Click / Esc to skip.
-- **English / हिन्दी toggle** in the nav — swaps every string and the type
-  faces; choice persists in `localStorage`.
 - Hero is the real building photo, full-bleed, with a taped paper panel.
 - **Admissions popup** for 2027–28, once per session, reopenable from the
-  corner sticker.
+  corner sticker; an in-card Close button appears two seconds after it opens.
 - **Gallery overlay** — "See gallery" opens every pic in `images/`,
   caption-free, with a staggered pop-in.
 - Motion respects `prefers-reduced-motion`.

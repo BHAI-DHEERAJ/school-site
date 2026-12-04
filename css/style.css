@@ -456,23 +456,7 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
   background: var(--cream);
   border: var(--line);
   box-shadow: var(--sh);
-  transform-style: preserve-3d;
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform .18s ease-out;
 }
-.fcard::after {                            /* glare that follows the cursor */
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateZ(44px);
-  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%),
-              rgba(255, 255, 255, .55), transparent 62%);
-  opacity: 0;
-  transition: opacity .25s;
-  pointer-events: none;
-}
-.fcard:hover::after { opacity: .85; }
-
 .fcard .num {
   position: absolute;
   top: 12px; right: 16px;
@@ -481,12 +465,10 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(27, 23, 18, .32);
-  transform: translateZ(16px);
 }
 .fcard .icon {
   width: 50px; height: 50px;
   color: var(--azure);
-  transform: translateZ(36px);
 }
 .fcard h3 {
   font-family: var(--font-display);
@@ -495,13 +477,11 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
   line-height: 1.1;
   text-transform: uppercase;
   letter-spacing: .02em;
-  transform: translateZ(24px);
 }
 .fcard p {
   font: italic 400 16.5px/1.45 var(--font-serif);
   color: var(--ink-soft);
   margin-top: auto;
-  transform: translateZ(12px);
 }
 
 .fcard-cta {
@@ -594,7 +574,6 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
   from { opacity: 0; transform: scale(.85) rotate(var(--tilt, 0deg)); }
   to   { opacity: 1; transform: scale(1) rotate(0deg); }
 }
-html[lang="hi"] .gal-head h3 { text-transform: none; letter-spacing: 0; }
 
 
 /* ---------------- lightbox ---------------- */
@@ -829,7 +808,6 @@ footer {
 
 @media (max-width: 900px) {
   .burger { display: grid; margin-left: 12px; }
-  .lang-btn { margin-left: auto; }
   .nav-links {
     position: absolute;
     top: 100%; left: 0; right: 0;
@@ -891,20 +869,6 @@ footer {
   flex: none;
   box-shadow: 0 0 0 2px var(--ink);
 }
-
-.lang-btn {
-  padding: 11px 14px;
-  border: var(--line);
-  background: var(--sun);
-  color: var(--ink);
-  font: 700 12px/1 var(--font-body);
-  letter-spacing: .08em;
-  box-shadow: var(--sh-sm);
-  cursor: pointer;
-  transition: transform .15s var(--ease), box-shadow .15s var(--ease);
-}
-.lang-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-.lang-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 
 /* ---------------- intro splash ---------------- */
 
@@ -986,8 +950,6 @@ footer {
   opacity: 0;
   animation: fadeIn .6s ease 2.95s forwards;
 }
-html[lang="hi"] .intro-facts span { text-transform: none; letter-spacing: .02em; font-weight: 600; }
-html[lang="hi"] .intro-hint { letter-spacing: .06em; text-transform: none; }
 .intro-moto .dev {
   display: block;
   font-family: 'Tiro Devanagari Hindi', var(--font-serif);
@@ -1096,6 +1058,17 @@ html[lang="hi"] .intro-hint { letter-spacing: .06em; text-transform: none; }
   color: rgba(252, 254, 255, .92);
 }
 .adm-card .btn { background: var(--cream); color: var(--ink); }
+.adm-cta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.btn-later {
+  background: transparent;
+  color: var(--cream);
+  border-color: var(--cream);
+  box-shadow: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.btn-later:hover { background: var(--cream); color: var(--ink); }
+.adm.show-later .btn-later { opacity: 1; pointer-events: auto; transition: opacity .4s ease; }
 .adm-x {
   position: absolute;
   top: 18px; right: 18px;
@@ -1128,27 +1101,6 @@ html[lang="hi"] .intro-hint { letter-spacing: .06em; text-transform: none; }
 
 /* ---------------- Hindi type ---------------- */
 
-html[lang="hi"] {
-  --font-display: 'Baloo 2', var(--font-body);
-  --font-serif: 'Tiro Devanagari Hindi', Georgia, serif;
-  --font-body: 'Mukta', 'Helvetica Neue', sans-serif;
-}
-html[lang="hi"] .section-title,
-html[lang="hi"] .hero-title,
-html[lang="hi"] .fcard h3,
-html[lang="hi"] .brand b,
-html[lang="hi"] .intro-name,
-html[lang="hi"] .adm-card h3,
-html[lang="hi"] .director b { letter-spacing: 0; text-transform: none; }
-html[lang="hi"] .kicker { letter-spacing: .06em; }
-html[lang="hi"] .marquee-track span { letter-spacing: .02em; }
-html[lang="hi"] .hero-title { font-size: clamp(44px, 7.4vw, 100px); }
-html[lang="hi"] .hero-title .l3 {
-  color: var(--azure);
-  -webkit-text-stroke: 0;
-  text-shadow: none;
-}
-html[lang="hi"] .foot-word { text-transform: uppercase; }
 
 @media (max-width: 1020px) {
   .prin-grid { grid-template-columns: 1fr; }
