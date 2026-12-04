@@ -1163,35 +1163,8 @@ footer {
 }
 
 /* ==================================================================
-   Butterflies on scroll + the post-intro entrance
+   Post-intro entrance + gallery leaf buttons
 ================================================================== */
-
-.bflies {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  pointer-events: none;
-  overflow: hidden;
-}
-.bfly {
-  position: absolute;
-  left: 0;
-  top: 0;
-  will-change: transform;
-  opacity: .9;
-}
-.bfly svg { width: 100%; height: 100%; overflow: visible; }
-.bfly .wl,
-.bfly .wr {
-  transform-box: view-box;
-  transform-origin: 20px 20px;
-  animation: flap .46s ease-in-out infinite;
-}
-.bfly .wr { animation-delay: -.06s; }
-@keyframes flap {
-  0%, 100% { transform: scaleX(1); }
-  50%      { transform: scaleX(.28); }
-}
 
 /* once the intro lifts, the landing assembles itself */
 @keyframes panelIn {
@@ -1214,6 +1187,41 @@ html.ready .hero-title .line:nth-child(3) { animation-delay: .2s; }
 html.ready .hero-cta .btn      { animation: fadeUp .55s var(--ease) .3s both; }
 html.ready .hero-cta .btn + .btn { animation-delay: .4s; }
 
+
+
+/* ---------------- gallery leaf buttons ---------------- */
+
+.gal-open { position: relative; }
+.lf {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: -4px;
+  opacity: 0;
+  transform: scale(.25);
+  transform-origin: 50% 100%;
+  transition: opacity .2s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1);
+  pointer-events: none;
+}
+.lf svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 100%;
+}
+.lf1 { right: 10px; width: 26px; }
+.lf2 { left: 44%; width: 14px; transition-delay: .08s; }
+.lf3 { left: 8px;  width: 32px; transition-delay: .16s; }
+.gal-open:hover .lf,
+.gal-open:focus-visible .lf { opacity: 1; transform: scale(1); }
+.gal-open:hover .lf svg { animation: sway 2.6s ease-in-out infinite; }
+.gal-open:hover .lf2 svg { animation-duration: 2.1s; animation-delay: .25s; }
+.gal-open:hover .lf3 svg { animation-duration: 3.2s; animation-delay: .1s; }
+@keyframes sway {
+  0%, 100% { transform: rotate(9deg); }
+  50%      { transform: rotate(-9deg); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .bflies { display: none; }
+  .lf { transition: opacity .2s ease; }
+  .gal-open:hover .lf svg { animation: none; }
 }

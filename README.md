@@ -11,7 +11,7 @@ no CDN. Photos live at the repo root; type is self-hosted under `fonts/`.
 index.html        the whole page
 css/fonts.css     @font-face for the self-hosted type
 css/style.css     all styling (paper/ink/azure design system)
-js/main.js        tilt, reveals, gallery, i18n — vanilla only
+js/main.js        reveals, intro, gallery, lightbox — vanilla only
 fonts/            Anton, Instrument Serif, Archivo,
                   Tiro Devanagari Hindi (the motto line)
 logo.png          the school's real badge (intro, nav, seal)
@@ -34,7 +34,8 @@ listings). No captions: the school will write them later.
 - **Admissions popup** for 2027–28, once per session, reopenable from the
   corner sticker; an in-card Close button appears two seconds after it opens.
 - **Gallery overlay** — "See gallery" opens every pic in `images/`,
-  caption-free, with a staggered pop-in.
+  caption-free, with a staggered pop-in; the gallery buttons sprout
+  fluttering leaves on hover, and the lightbox has chunky 3D arrows.
 - Motion respects `prefers-reduced-motion`.
 
 ## Run it
