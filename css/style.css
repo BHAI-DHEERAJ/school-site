@@ -914,14 +914,13 @@ footer {
   z-index: 3000;
   background: var(--paper);
   display: flex;
-  animation: introHide .7s cubic-bezier(.7, 0, .2, 1) 2.2s forwards;
+  animation: introHide .7s cubic-bezier(.7, 0, .2, 1) 3.5s forwards;
 }
 .intro.out {
   animation: none;
   transform: translateY(-100%);
   transition: transform .7s cubic-bezier(.7, 0, .2, 1);
 }
-html.seen .intro { display: none; }
 
 /* margin:auto centres safely — never clips the top on short screens */
 .intro-card { text-align: center; padding: 24px; margin: auto; }
@@ -947,8 +946,48 @@ html.seen .intro { display: none; }
   font: italic 400 clamp(15px, 2vw, 19px)/1.6 var(--font-serif);
   color: var(--ink-soft);
   opacity: 0;
-  animation: fadeIn .9s ease 1.15s forwards;
+  animation: fadeIn .9s ease .9s forwards;
 }
+
+/* the credential roll-call: each line stamps in like a register entry */
+.intro-facts {
+  margin-top: 26px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.intro-facts span {
+  display: block;
+  font: 700 12.5px/1.4 var(--font-body);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  background: var(--cream);
+  border: var(--line);
+  box-shadow: var(--sh-sm);
+  opacity: 0;
+  transform: scale(1.7) rotate(-7deg);
+  animation: stamp .45s cubic-bezier(.2, 1.4, .3, 1) both;
+  animation-delay: var(--sd, 1s);
+}
+.intro-facts span:nth-child(odd)  { --rot: -1.2deg; }
+.intro-facts span:nth-child(even) { --rot: 1deg; }
+@keyframes stamp {
+  0%   { opacity: 0; transform: scale(1.7) rotate(-7deg); }
+  70%  { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) rotate(var(--rot, -1deg)); }
+}
+.intro-hint {
+  margin-top: 24px;
+  font: 500 10.5px/1 var(--font-body);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0;
+  animation: fadeIn .6s ease 2.95s forwards;
+}
+html[lang="hi"] .intro-facts span { text-transform: none; letter-spacing: .02em; font-weight: 600; }
+html[lang="hi"] .intro-hint { letter-spacing: .06em; text-transform: none; }
 .intro-moto .dev {
   display: block;
   font-family: 'Tiro Devanagari Hindi', var(--font-serif);

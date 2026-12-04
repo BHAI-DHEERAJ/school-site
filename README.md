@@ -27,8 +27,9 @@ listings). No captions: the school will write them later.
 
 ## Features
 
-- **Intro splash** — the real logo + name + motto (तमसो मा ज्योतिर्गमय),
-  once per session (`sessionStorage`), click or Esc to skip.
+- **Intro splash on every visit** — logo drop, motto, then a credential
+  roll-call stamps in (Haryana Govt. recognition, 30+ years, board merit,
+  CCTV). Click / Esc to skip.
 - **English / हिन्दी toggle** in the nav — swaps every string and the type
   faces; choice persists in `localStorage`.
 - Hero is the real building photo, full-bleed, with a taped paper panel.

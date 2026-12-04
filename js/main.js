@@ -24,6 +24,11 @@
   var T = {
     introName:   ['Tagore Sr. Sec. School', 'टैगोर सीनियर सेकंडरी स्कूल'],
     introMotoTr: ['Lead us from darkness to light', 'अंधकार से ज्योति की ओर'],
+    introHint:   ['tap to skip', 'छोड़ने के लिए टैप कीजिए'],
+    if1: ['Recognised by the Govt. of Haryana', 'हरियाणा सरकार द्वारा मान्यता प्राप्त'],
+    if2: ['30+ years in the cantt', '30+ साल कैंट में'],
+    if3: ['Board merit, year after year', 'हर साल बोर्ड में मेरिट'],
+    if4: ['CCTV eyes on the campus', 'कैंपस पर CCTV की नज़र'],
 
     navSchool: ['The school', 'स्कूल'],
     navFac:    ['Facilities', 'सुविधाएँ'],
@@ -349,12 +354,11 @@
   /* ---------- 5. intro splash ---------- */
 
   var intro = $('#intro');
-  var introDone = document.documentElement.classList.contains('seen');
+  var introDone = false;
 
   function dismissIntro() {
     if (introDone) return;
     introDone = true;
-    try { sessionStorage.setItem('tssIntro', '1'); } catch (e) {}
     if (intro) {
       intro.classList.add('out');
       intro.setAttribute('aria-hidden', 'true');
@@ -369,10 +373,10 @@
       scheduleAdm();
     } else {
       intro.addEventListener('click', dismissIntro);
-      setTimeout(dismissIntro, 2200);
+      setTimeout(dismissIntro, 3500);
       /* failsafe: if timers get throttled (background tab / iframe),
          the CSS animation still lifts it — but force-remove anyway */
-      setTimeout(dismissIntro, 4000);
+      setTimeout(dismissIntro, 5300);
     }
   } else {
     scheduleAdm();

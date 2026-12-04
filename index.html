@@ -14,10 +14,6 @@
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
-  <script>
-    /* the intro plays once per session, not on every reload */
-    try { if (sessionStorage.getItem('tssIntro') === '1') document.documentElement.classList.add('seen'); } catch (e) {}
-  </script>
 </head>
 <body>
 
@@ -30,6 +26,13 @@
       <span class="dev">तमसो मा ज्योतिर्गमय</span>
       <span data-i18n="introMotoTr">Lead us from darkness to light</span>
     </p>
+    <div class="intro-facts">
+      <span style="--sd:1.15s" data-i18n="if1">Recognised by the Govt. of Haryana</span>
+      <span style="--sd:1.6s"  data-i18n="if2">30+ years in the cantt</span>
+      <span style="--sd:2.05s" data-i18n="if3">Board merit, year after year</span>
+      <span style="--sd:2.5s"  data-i18n="if4">CCTV eyes on the campus</span>
+    </div>
+    <p class="intro-hint" data-i18n="introHint">tap to skip</p>
   </div>
 </div>
 
@@ -123,6 +126,8 @@
           <div><dt data-i18n="f1dt">Co-educational</dt><dd data-i18n="f1dd">Boys and girls, one campus</dd></div>
           <div><dt data-i18n="f2dt">Recognition</dt><dd data-i18n="f2dd">Govt. of Haryana, regd. 06096</dd></div>
           <div><dt data-i18n="f3dt">Located at</dt><dd data-i18n="f3dd">Satrod Kalan Cantt, Hisar, Haryana</dd></div>
+          <div><dt data-i18n="f5dt">Years</dt><dd data-i18n="f5dd">30+ and counting</dd></div>
+          <div><dt data-i18n="f6dt">Board merit</dt><dd data-i18n="f6dd">Merit names, year after year</dd></div>
         </dl>
       </div>
 
