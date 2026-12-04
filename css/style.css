@@ -1,19 +1,19 @@
 /* ==================================================================
    Tagore Sr. Sec. School — Satrod Kalan Cantt
-   Hand-built stylesheet. Paper, ink, marigold, uniform-green.
+   Hand-built stylesheet. Paper, ink, azure, book-red, sun-yellow.
    No framework. No reset library. Just the rules below.
 ================================================================== */
 
 :root {
-  --paper:      #f4eedf;
-  --paper-2:    #ebe3ce;
-  --cream:      #fbf7ec;
-  --ink:        #1b1712;
-  --ink-soft:   #4a443a;
-  --green:      #1e5b3c;
-  --green-deep: #123524;
-  --marigold:   #e79b1b;
-  --verm:       #c6402c;
+  --paper:      #f2f6f8;
+  --paper-2:    #e2ecf1;
+  --cream:      #fcfeff;
+  --ink:        #0c2836;
+  --ink-soft:   #40606f;
+  --azure:      #189fd8;
+  --navy:      #0a2e40;
+  --sun:   #f2b32c;
+  --red:       #d8352b;
 
   --line: 2px solid var(--ink);
   --sh:    7px 7px 0 var(--ink);
@@ -55,10 +55,10 @@ body::after {
 
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-::selection { background: var(--marigold); color: var(--ink); }
+::selection { background: var(--sun); color: var(--ink); }
 
 :focus-visible {
-  outline: 3px solid var(--verm);
+  outline: 3px solid var(--red);
   outline-offset: 3px;
 }
 
@@ -115,7 +115,7 @@ a { color: inherit; }
 }
 .btn:hover  { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
 .btn:active { transform: translate(2px, 2px);  box-shadow: 1px 1px 0 var(--ink); }
-.btn-green { background: var(--green);  color: var(--cream); }
+.btn-azure { background: var(--azure);  color: var(--cream); }
 .btn-ink   { background: var(--ink);    color: var(--paper); }
 .btn svg   { width: 16px; height: 16px; }
 
@@ -134,7 +134,7 @@ a { color: inherit; }
   top: 0; left: 0;
   height: 4px;
   width: 0;
-  background: var(--verm);
+  background: var(--red);
   z-index: 1500;
 }
 
@@ -202,7 +202,7 @@ a { color: inherit; }
   left: 0; bottom: 0;
   height: 2.5px;
   width: 0;
-  background: var(--marigold);
+  background: var(--sun);
   transition: width .25s var(--ease);
 }
 .nav-links > li > a:hover::after { width: 100%; }
@@ -283,8 +283,8 @@ a { color: inherit; }
   display: block;
   transform: translateZ(var(--z, 0px));
 }
-.hero-title .l1 { color: var(--ink);   text-shadow: .045em .045em 0 var(--marigold); }
-.hero-title .l2 { color: var(--green); text-shadow: .04em .04em 0 rgba(27, 23, 18, .28); }
+.hero-title .l1 { color: var(--ink);   text-shadow: .045em .045em 0 var(--sun); }
+.hero-title .l2 { color: var(--azure); text-shadow: .04em .04em 0 rgba(27, 23, 18, .28); }
 .hero-title .l3 {
   color: transparent;
   -webkit-text-stroke: 2.5px var(--ink);
@@ -297,7 +297,7 @@ a { color: inherit; }
 }
 .hero-sub em {
   font-style: italic;
-  background: linear-gradient(transparent 60%, var(--marigold) 60%, var(--marigold) 92%, transparent 92%);
+  background: linear-gradient(transparent 60%, var(--sun) 60%, var(--sun) 92%, transparent 92%);
   padding: 0 .12em;
 }
 
@@ -353,8 +353,8 @@ a { color: inherit; }
   top: -13px; left: 50%;
   width: 92px; height: 26px;
   transform: translateX(-50%) rotate(-2deg);
-  background: rgba(231, 155, 27, .45);
-  border: 1px solid rgba(27, 23, 18, .14);
+  background: rgba(24, 159, 216, .38);
+  border: 1px solid rgba(12, 40, 54, .16);
 }
 
 .stack .front {
@@ -383,7 +383,7 @@ a { color: inherit; }
   text-transform: uppercase;
   padding: 10px 13px;
   border: var(--line);
-  background: var(--marigold);
+  background: var(--sun);
   color: var(--ink);
   box-shadow: var(--sh-sm);
   white-space: nowrap;
@@ -420,7 +420,7 @@ a { color: inherit; }
 }
 .marquee-track i {
   font-style: normal;
-  color: var(--marigold);
+  color: var(--sun);
   padding-right: 38px;
 }
 @keyframes mq { to { transform: translateX(-50%); } }
@@ -449,12 +449,12 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
   line-height: .8;
   float: left;
   padding: 8px 12px 0 0;
-  color: var(--green);
+  color: var(--azure);
 }
 
 .pull {
   font: italic 400 clamp(21px, 2.5vw, 29px)/1.35 var(--font-serif);
-  border-left: 5px solid var(--marigold);
+  border-left: 5px solid var(--sun);
   padding: 4px 0 4px 20px;
   margin: 28px 0;
 }
@@ -565,7 +565,7 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
 }
 .fcard .icon {
   width: 50px; height: 50px;
-  color: var(--green);
+  color: var(--azure);
   transform: translateZ(36px);
 }
 .fcard h3 {
@@ -585,24 +585,24 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
 }
 
 .fcard-cta {
-  background: var(--green);
+  background: var(--azure);
   color: var(--cream);
   justify-content: space-between;
 }
 .fcard-cta h3 { color: var(--cream); }
 .fcard-cta p  { color: rgba(251, 247, 236, .82); }
-.fcard-cta .icon { color: var(--marigold); }
+.fcard-cta .icon { color: var(--sun); }
 .fcard-cta .btn { margin-top: 18px; align-self: flex-start; }
 
 /* ---------------- album (the 3D ring) ---------------- */
 
 #album {
-  background: var(--green-deep);
+  background: var(--navy);
   color: var(--cream);
   border-bottom: var(--line);
   overflow: hidden;
 }
-#album .kicker { color: var(--marigold); }
+#album .kicker { color: var(--sun); }
 #album .section-sub { color: rgba(251, 247, 236, .78); }
 
 .carousel {
@@ -656,7 +656,7 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
 
 .plate .back {
   transform: rotateY(180deg);
-  background: var(--green);
+  background: var(--azure);
   display: grid;
   place-items: center;
   gap: 6px;
@@ -665,7 +665,7 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 46px;
-  color: var(--marigold);
+  color: var(--sun);
 }
 .plate .back svg { width: 40px; height: 40px; color: var(--cream); opacity: .85; }
 
@@ -680,7 +680,7 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
 .car-btn {
   width: 52px; height: 52px;
   border: var(--line);
-  background: var(--marigold);
+  background: var(--sun);
   color: var(--ink);
   box-shadow: var(--sh-sm);
   font: 700 20px/1 var(--font-body);
@@ -700,7 +700,7 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
 .car-count {
   font: 700 12.5px/1 var(--font-body);
   letter-spacing: .2em;
-  color: var(--marigold);
+  color: var(--sun);
 }
 .car-hint {
   margin-top: 16px;
@@ -748,11 +748,11 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
 .crow .val a {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--marigold);
+  text-decoration-color: var(--sun);
   text-decoration-thickness: 2.5px;
   text-underline-offset: 4px;
 }
-.crow .val a:hover { background: var(--marigold); text-decoration: none; }
+.crow .val a:hover { background: var(--sun); text-decoration: none; }
 .crow .val .sep { color: var(--ink-soft); padding: 0 6px; }
 
 .director {
@@ -792,8 +792,8 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
   content: "";
   position: absolute;
   width: 96px; height: 26px;
-  background: rgba(231, 155, 27, .45);
-  border: 1px solid rgba(27, 23, 18, .14);
+  background: rgba(24, 159, 216, .38);
+  border: 1px solid rgba(12, 40, 54, .16);
 }
 .map-frame::before { top: -13px; left: 8%;  transform: rotate(-4deg); }
 .map-frame::after  { top: -13px; right: 8%; transform: rotate(3deg); }
@@ -815,7 +815,7 @@ footer {
   background: var(--ink);
   color: var(--paper);
   padding: 66px 0 30px;
-  border-top: 6px solid var(--marigold);
+  border-top: 6px solid var(--sun);
   overflow: hidden;
 }
 
@@ -831,7 +831,7 @@ footer {
   transition: color .5s var(--ease);
   white-space: nowrap;
 }
-.foot-word:hover { color: var(--marigold); }
+.foot-word:hover { color: var(--sun); }
 
 .foot-grid {
   display: flex;
@@ -844,7 +844,7 @@ footer {
   font: 700 11px/1 var(--font-body);
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--marigold);
+  color: var(--sun);
   margin-bottom: 14px;
 }
 .foot-grid p, .foot-grid a {
@@ -853,7 +853,7 @@ footer {
 }
 .foot-grid ul { list-style: none; }
 .foot-grid a { text-decoration: none; }
-.foot-grid a:hover { color: var(--marigold); }
+.foot-grid a:hover { color: var(--sun); }
 
 .foot-fine {
   display: flex;
@@ -867,7 +867,7 @@ footer {
   color: rgba(244, 238, 223, .6);
 }
 .foot-fine a { color: rgba(244, 238, 223, .8); text-decoration: none; }
-.foot-fine a:hover { color: var(--marigold); }
+.foot-fine a:hover { color: var(--sun); }
 
 /* ---------------- responsive ---------------- */
 
@@ -880,7 +880,8 @@ footer {
 }
 
 @media (max-width: 900px) {
-  .burger { display: grid; }
+  .burger { display: grid; margin-left: 12px; }
+  .lang-btn { margin-left: auto; }
   .nav-links {
     position: absolute;
     top: 100%; left: 0; right: 0;
@@ -921,4 +922,232 @@ footer {
   }
   .marquee-track { animation: none; }
   .reveal { opacity: 1; transform: none; }
+}
+/* ==================================================================
+   Round two — logo, intro, admissions, principal, Hindi type
+================================================================== */
+
+/* brand: the real badge */
+.brand-logo {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.lang-btn {
+  padding: 11px 14px;
+  border: var(--line);
+  background: var(--sun);
+  color: var(--ink);
+  font: 700 12px/1 var(--font-body);
+  letter-spacing: .08em;
+  box-shadow: var(--sh-sm);
+  cursor: pointer;
+  transition: transform .15s var(--ease), box-shadow .15s var(--ease);
+}
+.lang-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.lang-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+/* ---------------- intro splash ---------------- */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  animation: introHide .7s cubic-bezier(.7, 0, .2, 1) 2.6s forwards;
+}
+.intro.out {
+  animation: none;
+  transform: translateY(-100%);
+  transition: transform .7s cubic-bezier(.7, 0, .2, 1);
+}
+html.seen .intro { display: none; }
+
+.intro-card { text-align: center; padding: 24px; }
+.intro-logo {
+  width: clamp(120px, 21vw, 186px);
+  margin: 0 auto 28px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--ink), var(--sh);
+  animation: dropIn .9s cubic-bezier(.2, 1.35, .3, 1) both;
+}
+.intro-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(26px, 4.4vw, 52px);
+  line-height: 1.04;
+  letter-spacing: .01em;
+  overflow: hidden;
+}
+.intro-name span { display: block; animation: riseIn .8s var(--ease) .5s both; }
+.intro-moto {
+  margin-top: 16px;
+  font: italic 400 clamp(15px, 2vw, 19px)/1.6 var(--font-serif);
+  color: var(--ink-soft);
+  opacity: 0;
+  animation: fadeIn .9s ease 1.15s forwards;
+}
+.intro-moto .dev {
+  display: block;
+  font-family: 'Tiro Devanagari Hindi', var(--font-serif);
+  font-style: normal;
+  font-size: 1.2em;
+  color: var(--ink);
+}
+@keyframes dropIn {
+  from { transform: translateY(-70px) rotate(-9deg) scale(.9); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+@keyframes riseIn { from { transform: translateY(108%); } to { transform: none; } }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes introHide { to { transform: translateY(-100%); visibility: hidden; } }
+
+/* ---------------- facility photo strip ---------------- */
+
+.fac-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 30px);
+  margin: 46px 0 6px;
+}
+.fac-strip .polaroid {
+  position: relative;
+  flex: 1 1 220px;
+  width: auto;
+  max-width: 330px;
+  min-width: 200px;
+  transition: transform .35s var(--ease);
+}
+.fac-strip .polaroid img { aspect-ratio: 4 / 3; height: auto; }
+.fs1 { transform: rotate(-2.2deg); }
+.fs2 { transform: rotate(1.7deg); }
+.fs3 { transform: rotate(-1.1deg); }
+.fac-strip .polaroid:hover { transform: rotate(0deg) scale(1.035); z-index: 3; }
+
+/* ---------------- principal ---------------- */
+
+.prin-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: clamp(34px, 5vw, 72px);
+  align-items: center;
+  margin-top: 42px;
+}
+.prin-photo { width: min(360px, 88%); margin-inline: auto; }
+.prin-photo .polaroid {
+  position: relative;
+  transform: rotate(-2.4deg);
+  transition: transform .35s var(--ease);
+}
+.prin-photo .polaroid:hover { transform: rotate(-.4deg) scale(1.02); }
+.prin-photo img { aspect-ratio: 3 / 4; height: auto; }
+.prin-copy p + p { margin-top: 1em; }
+.prin-chips { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 28px; }
+.chip {
+  padding: 11px 15px;
+  border: var(--line);
+  background: var(--cream);
+  box-shadow: var(--sh-sm);
+  font: 700 11.5px/1 var(--font-body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.chip b { color: var(--azure); }
+
+/* ---------------- admissions popup ---------------- */
+
+.adm {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 46, 64, .58);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.adm.open { opacity: 1; pointer-events: auto; }
+.adm-card {
+  position: relative;
+  width: min(500px, 94vw);
+  background: var(--azure);
+  color: var(--cream);
+  border: var(--line);
+  box-shadow: var(--sh);
+  padding: 36px 32px 32px;
+  transform: rotate(-1.2deg) translateY(16px) scale(.96);
+  transition: transform .35s var(--ease);
+}
+.adm.open .adm-card { transform: rotate(-1.2deg) translateY(0) scale(1); }
+.adm-card h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(25px, 3.6vw, 36px);
+  line-height: 1.04;
+}
+.adm-card p {
+  margin: 14px 0 22px;
+  font: italic 400 17.5px/1.5 var(--font-serif);
+  color: rgba(252, 254, 255, .92);
+}
+.adm-card .btn { background: var(--cream); color: var(--ink); }
+.adm-x {
+  position: absolute;
+  top: 10px; right: 10px;
+  width: 40px; height: 40px;
+  border: var(--line);
+  background: var(--cream);
+  color: var(--ink);
+  font: 700 17px/1 var(--font-body);
+  cursor: pointer;
+  box-shadow: var(--sh-sm);
+}
+.adm-sticker {
+  position: fixed;
+  right: 18px; bottom: 18px;
+  z-index: 1400;
+  padding: 14px 17px;
+  border: var(--line);
+  background: var(--sun);
+  color: var(--ink);
+  box-shadow: var(--sh-sm);
+  font: 700 12px/1 var(--font-body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: transform .2s var(--ease);
+}
+.adm-sticker:hover { transform: rotate(0deg) scale(1.06); }
+
+/* ---------------- Hindi type ---------------- */
+
+html[lang="hi"] {
+  --font-display: 'Baloo 2', var(--font-body);
+  --font-serif: 'Tiro Devanagari Hindi', Georgia, serif;
+  --font-body: 'Mukta', 'Helvetica Neue', sans-serif;
+}
+html[lang="hi"] .section-title,
+html[lang="hi"] .hero-title,
+html[lang="hi"] .fcard h3,
+html[lang="hi"] .brand b,
+html[lang="hi"] .intro-name,
+html[lang="hi"] .adm-card h3,
+html[lang="hi"] .director b { letter-spacing: 0; text-transform: none; }
+html[lang="hi"] .kicker { letter-spacing: .06em; }
+html[lang="hi"] .marquee-track span { letter-spacing: .02em; }
+html[lang="hi"] .hero-title { font-size: clamp(44px, 7.4vw, 100px); }
+html[lang="hi"] .foot-word { text-transform: uppercase; }
+
+@media (max-width: 1020px) {
+  .prin-grid { grid-template-columns: 1fr; }
 }

@@ -10,12 +10,26 @@ no CDN. Photos live at the repo root; type is self-hosted under `fonts/`.
 ```
 index.html        the whole page
 css/fonts.css     @font-face for the self-hosted type
-css/style.css     all styling (paper/ink/marigold design system)
-js/main.js        tilt, parallax, reveals, the 3D album ring — vanilla only
-fonts/            Anton, Instrument Serif, Archivo (woff2, latin)
-favicon.svg       the school badge
+css/style.css     all styling (paper/ink/azure design system)
+js/main.js        tilt, parallax, reveals, 3D ring, i18n — vanilla only
+fonts/            Anton, Instrument Serif, Archivo +
+                  Baloo 2, Tiro Devanagari Hindi, Mukta (हिन्दी)
+logo.png          the school's real badge (intro, nav, seal)
+building.jpg      photo of the school building
+favicon.svg       badge redrawn in flat colours
 *.JPG             school photos used by the hero and the album
 ```
+
+## Features
+
+- **Intro splash** — the real logo + name + motto (तमसो मा ज्योतिर्गमय),
+  once per session (`sessionStorage`), click or Esc to skip.
+- **English / हिन्दी toggle** in the nav — swaps every string and the type
+  faces; choice persists in `localStorage`.
+- **Admissions popup** for 2027–28, once per session, reopenable from the
+  corner sticker.
+- **3D ring album** — drag, arrows or ← → keys.
+- Motion respects `prefers-reduced-motion`.
 
 ## Run it
 
