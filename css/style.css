@@ -40,6 +40,7 @@ body {
   font: 400 16px/1.65 var(--font-body);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* paper grain — a fixed sheet of noise over everything */
@@ -763,8 +764,7 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
   padding-top: 22px;
   border-top: var(--line);
 }
-.seal { width: 88px; height: 88px; flex: none; animation: spin 26s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.seal { width: 76px; height: 76px; flex: none; }
 .director b {
   display: block;
   font-family: var(--font-display);
@@ -898,17 +898,31 @@ footer {
 }
 
 @media (max-width: 640px) {
-  :root { --pw: 205px; }
+  :root { --pw: 225px; }
   html { scroll-padding-top: 78px; }
   .hero-stage { min-height: 340px; }
+  .hero-ghost { font-size: 64px; top: -1%; }
   .stack .front { inset: 6% 8% 16% 0; }
   .scatter { min-height: 400px; }
   .scatter .polaroid { width: 78%; }
   .scatter .pc2 { width: 64%; }
   .carousel { height: 330px; }
   .car-cap { min-width: 0; width: 100%; order: 3; }
+  .car-btn { width: 46px; height: 46px; }
   .map-frame iframe { height: 300px; }
   .crow { flex-direction: column; gap: 4px; }
+  .intro-name { font-size: 22px; }
+  .intro-logo { width: 116px; margin-bottom: 20px; }
+  .fac-strip .polaroid { min-width: 170px; }
+  .prin-photo { width: min(320px, 92%); }
+  .adm-sticker {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 12px 14px;
+    font-size: 11px;
+  }
+  .adm-card { padding: 30px 22px 26px; }
+  .brand small { display: none; }
 }
 
 /* ---------------- calm mode ---------------- */
@@ -956,9 +970,8 @@ footer {
   inset: 0;
   z-index: 3000;
   background: var(--paper);
-  display: grid;
-  place-items: center;
-  animation: introHide .7s cubic-bezier(.7, 0, .2, 1) 2.6s forwards;
+  display: flex;
+  animation: introHide .7s cubic-bezier(.7, 0, .2, 1) 2.2s forwards;
 }
 .intro.out {
   animation: none;
@@ -967,7 +980,8 @@ footer {
 }
 html.seen .intro { display: none; }
 
-.intro-card { text-align: center; padding: 24px; }
+/* margin:auto centres safely — never clips the top on short screens */
+.intro-card { text-align: center; padding: 24px; margin: auto; }
 .intro-logo {
   width: clamp(120px, 21vw, 186px);
   margin: 0 auto 28px;
@@ -1150,4 +1164,11 @@ html[lang="hi"] .foot-word { text-transform: uppercase; }
 
 @media (max-width: 1020px) {
   .prin-grid { grid-template-columns: 1fr; }
+}
+
+/* short screens (phones in landscape) */
+@media (max-height: 480px) {
+  .intro-logo { width: 84px; margin-bottom: 14px; }
+  .intro-name { font-size: 20px; }
+  .intro-moto { font-size: 13px; margin-top: 8px; }
 }

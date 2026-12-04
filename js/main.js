@@ -456,7 +456,10 @@
       scheduleAdm();
     } else {
       intro.addEventListener('click', dismissIntro);
-      setTimeout(dismissIntro, 2600);
+      setTimeout(dismissIntro, 2200);
+      /* failsafe: if timers get throttled (background tab / iframe),
+         the CSS animation still lifts it — but force-remove anyway */
+      setTimeout(dismissIntro, 4000);
     }
   } else {
     scheduleAdm();
