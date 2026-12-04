@@ -235,32 +235,19 @@ a { color: inherit; }
 .burger span::before { top: -7px; }
 .burger span::after  { top: 7px; }
 
-/* ---------------- hero — the building, full bleed ---------------- */
+/* ---------------- hero — copy panel + framed school picture ---------------- */
 
 .hero {
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  min-height: min(92vh, 940px);
-  background: url('../images/building.jpg') center 60% / cover no-repeat;
-}
-
-/* scrim keeps the panel edge legible over the pastel walls */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, rgba(12, 40, 54, .34), rgba(12, 40, 54, 0) 58%);
-  pointer-events: none;
 }
 
 .hero-wrap {
-  position: relative;
-  flex: 1;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.02fr .98fr;
+  gap: clamp(30px, 4.5vw, 64px);
   align-items: center;
-  padding-block: clamp(48px, 7vw, 92px) clamp(36px, 6vw, 64px);
+  padding-block: clamp(48px, 7vw, 92px) clamp(44px, 6vw, 74px);
 }
 
 .hero-panel {
@@ -298,18 +285,35 @@ a { color: inherit; }
 .hero-title .l2 { color: var(--azure); text-shadow: .04em .04em 0 rgba(12, 40, 54, .25); }
 .hero-title .l3 { color: transparent; -webkit-text-stroke: 2.5px var(--ink); }
 
-.hero-sub {
-  font: italic 400 clamp(17px, 2vw, 22px)/1.55 var(--font-serif);
-  color: var(--ink-soft);
-  max-width: 46ch;
-}
-.hero-sub em {
-  font-style: italic;
-  background: linear-gradient(transparent 60%, var(--sun) 60%, var(--sun) 92%, transparent 92%);
-  padding: 0 .12em;
-}
-
 .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+
+/* the building, framed like a portrait on the wall */
+.hero-frame {
+  position: relative;
+  margin: 0;
+  background: var(--cream);
+  border: var(--line);
+  box-shadow: var(--sh);
+  padding: clamp(10px, 1.5vw, 18px);
+  transform: rotate(1.1deg);
+}
+.hero-frame img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+}
+.hero-frame::before,
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  width: 104px;
+  height: 26px;
+  background: rgba(24, 159, 216, .38);
+  border: 1px solid rgba(12, 40, 54, .16);
+}
+.hero-frame::before { top: -14px;   left: -30px;  transform: rotate(-42deg); }
+.hero-frame::after  { bottom: -14px; right: -30px; transform: rotate(-42deg); }
 
 /* ---------------- marquee ---------------- */
 
@@ -591,6 +595,72 @@ section { position: relative; padding: clamp(64px, 8vw, 112px) 0; }
   to   { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 html[lang="hi"] .gal-head h3 { text-transform: none; letter-spacing: 0; }
+
+
+/* ---------------- lightbox ---------------- */
+
+.gal-item { cursor: zoom-in; }
+
+.lite {
+  position: fixed;
+  inset: 0;
+  z-index: 2800;
+  background: rgba(10, 46, 64, .95);
+  display: none;
+  place-items: center;
+  padding: 5vw;
+}
+.lite.open { display: grid; }
+.lite img {
+  max-width: min(92vw, 1280px);
+  max-height: 84vh;
+  object-fit: contain;
+  background: var(--cream);
+  border: var(--line);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .65);
+  padding: 9px;
+  animation: galPop .35s var(--ease) both;
+}
+.lite-x {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 46px; height: 46px;
+  border: var(--line);
+  background: var(--sun);
+  color: var(--ink);
+  box-shadow: var(--sh-sm);
+  font: 700 17px/1 var(--font-body);
+  cursor: pointer;
+  z-index: 2;
+}
+.lite-x:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.lite-nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 50px; height: 50px;
+  border: var(--line);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: var(--sh-sm);
+  font: 700 19px/1 var(--font-body);
+  cursor: pointer;
+  z-index: 2;
+}
+.lite-nav:hover { background: var(--sun); }
+.lite-prev { left: 14px; }
+.lite-next { right: 14px; }
+
+/* stack the frame under the panel on narrow screens */
+@media (max-width: 1020px) {
+  .hero-wrap { grid-template-columns: 1fr; }
+  .hero-frame { width: min(620px, 100%); margin-inline: auto; }
+}
+@media (max-width: 640px) {
+  .lite-nav { width: 42px; height: 42px; }
+  .lite-prev { left: 6px; }
+  .lite-next { right: 6px; }
+}
 
 /* ---------------- visit ---------------- */
 

@@ -35,17 +35,13 @@
     heroT1:   ['Tagore', 'टैगोर'],
     heroT2:   ['Sr. Sec.', 'सीनियर सेकंडरी'],
     heroT3:   ['School', 'स्कूल'],
-    heroSub:  ['A co-ed school in the cantt, recognised by the Haryana government. The town knows us by our green-and-white.',
-               'कैंट का एक को-एज स्कूल, हरियाणा सरकार द्वारा मान्यता प्राप्त। यहाँ के लोग हमें हरे-सफ़ेद यूनिफ़ॉर्म से पहचानते हैं।'],
     heroCta1: ['See gallery', 'गैलरी देखिए'],
     heroCta2: ['WhatsApp the office', 'व्हाट्सएप पर संपर्क'],
-    mq:       ['Tagore Sr. Sec. School ✦ Satrod Kalan Cantt ✦ Co-educational ✦ Recognised by the Govt. of Haryana ✦ Green & white, every day ✦ ',
-               'टैगोर सीनियर सेकंडरी स्कूल ✦ सत्रोद कलां कैंट ✦ को-एजुकेशनल ✦ हरियाणा सरकार द्वारा मान्यता प्राप्त ✦ हर रोज़ हरा और सफ़ेद ✦ '],
+    mq:       ['Tagore Sr. Sec. School ✦ Satrod Kalan Cantt ✦ Co-educational ✦ Recognised by the Govt. of Haryana ✦ ',
+               'टैगोर सीनियर सेकंडरी स्कूल ✦ सत्रोद कलां कैंट ✦ को-एजुकेशनल ✦ हरियाणा सरकार द्वारा मान्यता प्राप्त ✦ '],
 
     aboutKick: ['01 — The school', '01 — स्कूल'],
     aboutTitle:['Plainly told.', 'सीधे शब्दों में।'],
-    aboutSub:  ['What the school says about itself, trimmed to what matters — plus the facts the banner and the uniform already prove.',
-                'स्कूल अपनी बात खुद कहती है, ज़रूरी हिस्सा यहाँ — बाक़ी तथ्य बैनर और यूनिफ़ॉर्म खुद बता देते हैं।'],
     aboutP1:   ['Boys and girls learn together here, in a school the government recognises. Marks matter, sure — but the point is a child who is kind, curious and safe.',
                 'यहाँ लड़के और लड़कियाँ साथ पढ़ते हैं — एक ऐसा स्कूल जिसे सरकार मान्यता देती है। नंबर ज़रूरी हैं, यह तय है — पर असल बात यह है कि बच्चा नेक रहे, जिज्ञासु रहे और सुरक्षित रहे।'],
     pull:      ['“A symbol of academic excellence.”', '“अकादमिक उत्कृष्टता का प्रतीक।”'],
@@ -56,8 +52,6 @@
     f2dd: ['Govt. of Haryana, regd. 06096', 'हरियाणा सरकार, पंजी. 06096'],
     f3dt: ['Located at', 'पता'],
     f3dd: ['Satrod Kalan Cantt, Hisar, Haryana', 'सत्रोद कलां कैंट, हिसार, हरियाणा'],
-    f4dt: ['Uniform', 'यूनिफ़ॉर्म'],
-    f4dd: ['Deep green and white, every day', 'गहरा हरा और सफ़ेद, हर दिन'],
     scat1: ['The audience — function morning', 'हॉल की भीड़ — फ़ंक्शन की सुबह'],
     scat2: ['At the lamp table', 'दीप मेज़ पर'],
 
@@ -95,8 +89,8 @@
                 'हर सवाल ऑफ़िस से होकर प्रिंसिपल की मेज़ तक आता है — दाख़िले, मुलाक़ात और कक्षा के मामले।'],
     prinP1:    ['Every big matter at Tagore and every small one lands on the principal’s desk — admissions, functions, a parent’s worry. All of it starts here.',
                 'तागोर का हर बड़ा मामला और हर छोटा मामला प्रिंसिपल की मेज़ पर ही आता है — दाख़िले, फ़ंक्शन, अभिभावक की चिंता। सब यहीं से शुरू होता है।'],
-    prinP2:    ['Uniform, rules, the timetable — decided here. Your question can go straight to the office number below.',
-                'यूनिफ़ॉर्म, नियम, टाइम-टेबल — सब यहीं तय होते हैं। आपका सवाल सीधे नीचे दिए ऑफ़िस नंबर पर भेजिए।'],
+    prinP2:    ['Rules and the timetable are decided here. Your question can go straight to the office number below.',
+                'नियम और टाइम-टेबल — सब यहीं तय होते हैं। आपका सवाल सीधे नीचे दिए ऑफ़िस नंबर पर भेजिए।'],
     chipRole:  ['Role · Principal', 'पद · प्रिंसिपल'],
     chipConn:  ['Connect · Office / WhatsApp', 'कनेक्ट · ऑफ़िस / व्हाट्सएप'],
     prinCta:   ['Ask for a meeting', 'मीटिंग के लिए पूछिए'],
@@ -132,8 +126,6 @@
     ftl2: ['Facilities', 'सुविधाएँ'],
     ftl3: ['Gallery', 'गैलरी'],
     ftl4: ['Principal', 'प्रिंसिपल'],
-    ffine: ['© {y} Tagore Sr. Sec. School · Hand-built page — no templates, no trackers.',
-            '© {y} टैगोर सीनियर सेकंडरी स्कूल · हाथ से बना पन्ना — कोई टेम्पलेट नहीं, कोई ट्रैकर नहीं।'],
     ftop: ['Back to top ↑', 'ऊपर लौटिए ↑']
   };
 
@@ -156,9 +148,6 @@
 
     var btn = $('#langBtn');
     if (btn) btn.textContent = lang === 'hi' ? 'EN' : 'हिन्दी';
-
-    var foot = $('#footFine');
-    if (foot) foot.textContent = T.ffine[i].replace('{y}', String(new Date().getFullYear()));
 
     if (galCountEl && galLen) {
       galCountEl.textContent = galLen + (lang === 'hi' ? ' तस्वीरें' : ' photos');
@@ -267,12 +256,16 @@
   var galX = $('#galX');
   galCountEl = $('#galCount');
 
+  var galList = [];
+  var liteIdx = 0;
+
   function galRender(list) {
     /* building first, then whatever the folder holds */
     list = list.slice();
     if (list.indexOf('building.jpg') > 0) {
       list.unshift(list.splice(list.indexOf('building.jpg'), 1)[0]);
     }
+    galList = list;
     galLen = list.length;
     if (galGrid) {
       galGrid.innerHTML = '';
@@ -286,6 +279,7 @@
         img.alt = '';
         img.loading = 'lazy';
         fig.appendChild(img);
+        fig.addEventListener('click', function () { openLite(i); });
         galGrid.appendChild(fig);
       });
     }
@@ -322,6 +316,35 @@
     b.addEventListener('click', galOpen);
   });
   if (galX) galX.addEventListener('click', galClose);
+
+  /* lightbox: click any gallery pic -> full screen */
+  var lite = $('#lite');
+  var liteImg = $('#liteImg');
+
+  function openLite(i) {
+    if (!lite || !galList.length) return;
+    liteIdx = (i + galList.length) % galList.length;
+    liteImg.src = 'images/' + galList[liteIdx];
+    lite.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function liteStep(d) {
+    if (!lite || !galList.length) return;
+    openLite(liteIdx + d);
+  }
+  function liteClose() {
+    if (!lite) return;
+    lite.classList.remove('open');
+    document.body.style.overflow = gal && gal.classList.contains('open') ? 'hidden' : '';
+  }
+
+  var liteX = $('#liteX');
+  var litePrev = $('#litePrev');
+  var liteNext = $('#liteNext');
+  if (liteX) liteX.addEventListener('click', liteClose);
+  if (litePrev) litePrev.addEventListener('click', function () { liteStep(-1); });
+  if (liteNext) liteNext.addEventListener('click', function () { liteStep(1); });
+  if (lite) lite.addEventListener('click', function (e) { if (e.target === lite) liteClose(); });
 
   /* ---------- 5. intro splash ---------- */
 
@@ -385,6 +408,12 @@
   if (adm) adm.addEventListener('click', function (e) { if (e.target === adm) hideAdm(); });
 
   document.addEventListener('keydown', function (e) {
+    if (lite && lite.classList.contains('open')) {
+      if (e.key === 'Escape') liteClose();
+      if (e.key === 'ArrowLeft') liteStep(-1);
+      if (e.key === 'ArrowRight') liteStep(1);
+      return;
+    }
     if (e.key !== 'Escape') return;
     if (gal && gal.classList.contains('open')) galClose();
     else if (adm && adm.classList.contains('open')) hideAdm();
