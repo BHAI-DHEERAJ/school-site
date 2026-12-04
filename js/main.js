@@ -57,6 +57,10 @@
     f2dd: ['Govt. of Haryana, regd. 06096', 'हरियाणा सरकार, पंजी. 06096'],
     f3dt: ['Located at', 'पता'],
     f3dd: ['Satrod Kalan Cantt, Hisar, Haryana', 'सत्रोद कलां कैंट, हिसार, हरियाणा'],
+    f5dt: ['Years', 'साल'],
+    f5dd: ['30+ and counting', '30+ साल और चलते हुए'],
+    f6dt: ['Board merit', 'बोर्ड मेरिट'],
+    f6dd: ['Merit names, year after year', 'हर साल मेरिट के नाम'],
     scat1: ['The audience — function morning', 'हॉल की भीड़ — फ़ंक्शन की सुबह'],
     scat2: ['At the lamp table', 'दीप मेज़ पर'],
 
