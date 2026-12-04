@@ -11,14 +11,19 @@ no CDN. Photos live at the repo root; type is self-hosted under `fonts/`.
 index.html        the whole page
 css/fonts.css     @font-face for the self-hosted type
 css/style.css     all styling (paper/ink/azure design system)
-js/main.js        tilt, parallax, reveals, 3D ring, i18n — vanilla only
+js/main.js        tilt, reveals, gallery, i18n — vanilla only
 fonts/            Anton, Instrument Serif, Archivo +
                   Baloo 2, Tiro Devanagari Hindi, Mukta (हिन्दी)
 logo.png          the school's real badge (intro, nav, seal)
-building.jpg      photo of the school building
 favicon.svg       badge redrawn in flat colours
-*.JPG             school photos used by the hero and the album
+images/           every photo — hero background + the gallery
 ```
+
+## Adding photos
+
+Drop new pics into `images/` — the gallery overlay lists the folder live
+(it falls back to a hardcoded list if the server doesn't do directory
+listings). No captions: the school will write them later.
 
 ## Features
 
@@ -26,9 +31,11 @@ favicon.svg       badge redrawn in flat colours
   once per session (`sessionStorage`), click or Esc to skip.
 - **English / हिन्दी toggle** in the nav — swaps every string and the type
   faces; choice persists in `localStorage`.
+- Hero is the real building photo, full-bleed, with a taped paper panel.
 - **Admissions popup** for 2027–28, once per session, reopenable from the
   corner sticker.
-- **3D ring album** — drag, arrows or ← → keys.
+- **Gallery overlay** — "See gallery" opens every pic in `images/`,
+  caption-free, with a staggered pop-in.
 - Motion respects `prefers-reduced-motion`.
 
 ## Run it
